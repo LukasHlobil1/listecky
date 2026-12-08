@@ -7,6 +7,12 @@
     <SolidColorBrush x:Key="HoverBrush" Color="#26808080" />
     <SolidColorBrush x:Key="PressedBrush" Color="#45808080" />
     <SolidColorBrush x:Key="ActiveBrush" Color="#33808080" />
+    <SolidColorBrush x:Key="SubtleBrush" Color="#1F808080" />
+
+    <BooleanToVisibilityConverter x:Key="BoolToVis" />
+
+    <!-- Plynulé zpomalení pro všechny animace -->
+    <CubicEase x:Key="EaseOut" EasingMode="EaseOut" />
 
     <!-- Ikonové tlačítko v hlavičce lístečku. Barvu textu bere z okna (podle barvy lístečku). -->
     <Style x:Key="NoteIconButton" TargetType="Button">
@@ -116,6 +122,41 @@
                                   Focusable="False"
                                   HorizontalScrollBarVisibility="Disabled"
                                   VerticalScrollBarVisibility="Auto" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Filtr v přehledu (štítek s textem nebo barevnou tečkou). -->
+    <Style x:Key="FilterChip" TargetType="RadioButton">
+        <Setter Property="Margin" Value="0,0,6,0" />
+        <Setter Property="MinWidth" Value="32" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Bd"
+                            CornerRadius="15"
+                            Padding="12,0"
+                            Background="Transparent"
+                            BorderBrush="{StaticResource ActiveBrush}"
+                            BorderThickness="1">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource SubtleBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.HighlightTextBrushKey}}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
