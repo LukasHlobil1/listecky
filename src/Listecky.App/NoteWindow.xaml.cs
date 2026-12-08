@@ -246,7 +246,7 @@ public partial class NoteWindow : Window
         _manager.Delete(Note);
     }
 
-    private void OnPreviewKeyDown(object sender, KeyEventArgs e)
+    private void OnPreviewKeyDown(object? sender, KeyEventArgs e)
     {
         if (e.Key == Key.Escape && MenuPanel.Visibility == Visibility.Visible)
         {

@@ -127,7 +127,7 @@ public partial class App : Application
         return true;
     }
 
-    private void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
+    private void OnUnhandledException(object? sender, DispatcherUnhandledExceptionEventArgs e)
     {
         Trace.TraceError(e.Exception.ToString());
 
