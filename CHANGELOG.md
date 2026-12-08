@@ -7,6 +7,9 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), ve
 ### Změněno
 - Přechod na .NET 11 (SDK 11.0.100+).
 
+### Opraveno
+- Build padal na chybě NETSDK1135 (`SupportedOSPlatformVersion` bez verze Windows v cílovém frameworku).
+
 ## [1.0.0] – 2026-12-08
 
 ### Přidáno
