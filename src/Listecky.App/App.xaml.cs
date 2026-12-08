@@ -14,7 +14,10 @@ public partial class App : Application
     private Mutex? _instanceMutex;
     private EventWaitHandle? _activateSignal;
     private NoteManager? _notes;
+    private ShellIntegration? _shell;
     private MainWindow? _hub;
+    private bool _trayHintShown;
+    private bool _exiting;
 
     internal static new App Current => (App)Application.Current;
 
@@ -34,6 +37,7 @@ public partial class App : Application
 
         var store = new NoteStore(NoteStore.DefaultFilePath);
         _notes = new NoteManager(store);
+        _shell = new ShellIntegration(this, _notes);
 
         if (store.LastCorruptBackupPath is { } backup)
         {
@@ -45,9 +49,18 @@ public partial class App : Application
         }
 
         _notes.RestoreOpenNotes();
-        if (_notes.OpenCount == 0)
+
+        var startedWithWindows = e.Args.Contains(Autostart.Argument, StringComparer.OrdinalIgnoreCase);
+        if (_notes.OpenCount == 0 && !startedWithWindows)
         {
             ShowHub();
+        }
+
+        if (!_shell.HotkeysRegistered)
+        {
+            _shell.ShowHint(
+                "Klávesové zkratky nejsou k dispozici",
+                "Ctrl+Alt+N nebo Ctrl+Alt+L už používá jiná aplikace.");
         }
     }
 
@@ -57,7 +70,7 @@ public partial class App : Application
         if (_hub is null)
         {
             _hub = new MainWindow(Notes);
-            _hub.Closed += (_, _) => _hub = null;
+            _hub.Closed += (_, _) => OnHubClosed();
             _hub.Show();
         }
 
@@ -72,8 +85,17 @@ public partial class App : Application
         _hub.Topmost = false;
     }
 
+    /// <summary>Ukončí aplikaci; otevřené lístečky se příště zase otevřou.</summary>
+    internal void ExitApp()
+    {
+        _exiting = true;
+        _notes?.BeginShutdown();
+        Shutdown();
+    }
+
     protected override void OnSessionEnding(SessionEndingCancelEventArgs e)
     {
+        _exiting = true;
         _notes?.BeginShutdown();
         base.OnSessionEnding(e);
     }
@@ -81,6 +103,7 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         _notes?.BeginShutdown();
+        _shell?.Dispose();
         _activateSignal?.Dispose();
         if (_instanceMutex is not null)
         {
@@ -89,6 +112,19 @@ public partial class App : Application
         }
 
         base.OnExit(e);
+    }
+
+    private void OnHubClosed()
+    {
+        _hub = null;
+
+        if (!_trayHintShown && !_exiting)
+        {
+            _trayHintShown = true;
+            _shell?.ShowHint(
+                "Lístečky běží dál",
+                "Najdeš je v oznamovací oblasti vpravo dole. Nový lísteček odkudkoli: Ctrl+Alt+N.");
+        }
     }
 
     /// <summary>
