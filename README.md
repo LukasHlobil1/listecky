@@ -24,7 +24,7 @@ a využívá systémový Fluent vzhled, takže vypadá jako součást Windows a 
 
 **Systém**
 - Ikona v oznamovací oblasti s menu. Aplikace běží dál i po zavření oken.
-- Globální zkratky, které fungují odkudkoli: `Ctrl+Alt+N` založí nový lísteček, `Ctrl+Alt+L` otevře přehled.
+- Globální zkratky, které fungují odkudkoli: `Win+Alt+N` založí nový lísteček, `Win+Alt+L` otevře přehled.
 - Volitelné spouštění s Windows.
 - Uspořádání otevřených lístečků do mřížky a skrytí nebo zobrazení všech najednou.
 - Automatické ukládání. Po restartu se otevřené lístečky vrátí.
@@ -33,8 +33,8 @@ a využívá systémový Fluent vzhled, takže vypadá jako součást Windows a 
 
 | Zkratka | Akce |
 |---|---|
-| `Ctrl+Alt+N` | Nový lísteček (odkudkoli) |
-| `Ctrl+Alt+L` | Přehled lístečků (odkudkoli) |
+| `Win+Alt+N` | Nový lísteček (odkudkoli) |
+| `Win+Alt+L` | Přehled lístečků (odkudkoli) |
 | `Ctrl+N` | Nový lísteček |
 | `Ctrl+W` | Zavřít lísteček |
 | `Ctrl+D` | Přesunout do koše |

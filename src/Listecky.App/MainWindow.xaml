@@ -46,7 +46,7 @@
                         </ContextMenu>
                     </Button.ContextMenu>
                 </Button>
-                <Button Height="34" Padding="16,0" Click="New_Click" ToolTip="Nový lísteček (Ctrl+N, odkudkoli Ctrl+Alt+N)"
+                <Button Height="34" Padding="16,0" Click="New_Click" ToolTip="Nový lísteček (Ctrl+N, odkudkoli Win+Alt+N)"
                         Style="{DynamicResource AccentButtonStyle}">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE710;" FontFamily="{StaticResource IconFont}" VerticalAlignment="Center" Margin="0,0,8,0" />

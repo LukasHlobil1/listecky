@@ -171,7 +171,7 @@ public partial class MainWindow : Window
         {
             (_, true, _) => ("", "Nic nenalezeno", "Zkus jiné slovo nebo jiný filtr."),
             (true, _, _) => ("", "Koš je prázdný", "Smazané lístečky tu vydrží 30 dní, pak zmizí natrvalo."),
-            (false, _, 0) => ("", "Zatím tu nic není", "Vytvoř první lísteček tlačítkem „Nový lísteček“ – nebo odkudkoli zkratkou Ctrl+Alt+N."),
+            (false, _, 0) => ("", "Zatím tu nic není", "Vytvoř první lísteček tlačítkem „Nový lísteček“ – nebo odkudkoli zkratkou Win+Alt+N."),
             _ => ("", "Všechno je v koši", "Nový lísteček založíš tlačítkem nahoře."),
         };
     }

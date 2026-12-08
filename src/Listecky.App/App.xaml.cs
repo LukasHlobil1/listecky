@@ -60,7 +60,7 @@ public partial class App : Application
         {
             _shell.ShowHint(
                 "Klávesové zkratky nejsou k dispozici",
-                "Ctrl+Alt+N nebo Ctrl+Alt+L už používá jiná aplikace.");
+                "Win+Alt+N nebo Win+Alt+L už používá jiná aplikace.");
         }
     }
 
@@ -123,7 +123,7 @@ public partial class App : Application
             _trayHintShown = true;
             _shell?.ShowHint(
                 "Lístečky běží dál",
-                "Najdeš je v oznamovací oblasti vpravo dole. Nový lísteček odkudkoli: Ctrl+Alt+N.");
+                "Najdeš je v oznamovací oblasti vpravo dole. Nový lísteček odkudkoli: Win+Alt+N.");
         }
     }
 

@@ -8,7 +8,7 @@ namespace Listecky;
 
 /// <summary>
 /// Napojení na Windows: ikona v oznamovací oblasti s menu a globální klávesové zkratky
-/// (Ctrl+Alt+N nový lísteček, Ctrl+Alt+L přehled), které fungují odkudkoli.
+/// (Win+Alt+N nový lísteček, Win+Alt+L přehled), které fungují odkudkoli.
 /// </summary>
 internal sealed class ShellIntegration : IDisposable
 {
@@ -50,7 +50,8 @@ internal sealed class ShellIntegration : IDisposable
         _source = HwndSource.FromHwnd(handle);
         _source.AddHook(WndProc);
 
-        const uint modifiers = NativeMethods.ModControl | NativeMethods.ModAlt | NativeMethods.ModNoRepeat;
+        // Win+Alt: Ctrl+Alt je na české klávesnici AltGr a blokoval by psaní znaků jako „}“.
+        const uint modifiers = NativeMethods.ModWin | NativeMethods.ModAlt | NativeMethods.ModNoRepeat;
         HotkeysRegistered =
             NativeMethods.RegisterHotKey(handle, HotkeyNewNote, modifiers, VirtualKeyN)
             & NativeMethods.RegisterHotKey(handle, HotkeyShowHub, modifiers, VirtualKeyL);
@@ -120,8 +121,8 @@ internal sealed class ShellIntegration : IDisposable
     private ContextMenu BuildMenu()
     {
         var menu = new ContextMenu();
-        menu.Items.Add(Item("Nový lísteček", "Ctrl+Alt+N", () => _notes.Create()));
-        menu.Items.Add(Item("Všechny lístečky", "Ctrl+Alt+L", _app.ShowHub));
+        menu.Items.Add(Item("Nový lísteček", "Win+Alt+N", () => _notes.Create()));
+        menu.Items.Add(Item("Všechny lístečky", "Win+Alt+L", _app.ShowHub));
         menu.Items.Add(new Separator());
         menu.Items.Add(_hideItem);
         menu.Items.Add(Item("Uspořádat lístečky", null, _notes.Arrange));
