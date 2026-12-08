@@ -4,6 +4,9 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), ve
 
 ## [Nevydáno]
 
+### Změněno
+- Přechod na .NET 11 (SDK 11.0.100+).
+
 ## [1.0.0] – 2026-12-08
 
 ### Přidáno

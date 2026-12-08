@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/LukasHlobil1/listecky/actions/workflows/ci.yml/badge.svg)](https://github.com/LukasHlobil1/listecky/actions/workflows/ci.yml)
 
-Nativní desktopová aplikace na lístečky pro Windows 10 a 11. Je napsaná v C# a WPF na .NET 10
+Nativní desktopová aplikace na lístečky pro Windows 10 a 11. Je napsaná v C# a WPF na .NET 11
 a využívá systémový Fluent vzhled, takže vypadá jako součást Windows a sama přepíná světlý a tmavý režim.
 
 ## Co umí
@@ -34,7 +34,7 @@ Je to jeden `Listecky.exe`, který nepotřebuje instalaci ani nainstalovaný .NE
 
 ## Vývoj
 
-Potřebuješ Windows a [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). Visual Studio 2022 nebo novější je volitelné.
+Potřebuješ Windows a [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0). Visual Studio 2026 je volitelné.
 
 ```powershell
 dotnet build                                   # sestavení
