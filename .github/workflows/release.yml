@@ -1,0 +1,53 @@
+name: Release
+
+# Vydání: git tag v1.2.3 && git push origin v1.2.3
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Verze z tagu
+        id: version
+        shell: pwsh
+        run: '"value=$("${{ github.ref_name }}".TrimStart("v"))" >> $env:GITHUB_OUTPUT'
+
+      - name: Test
+        run: dotnet test Listecky.slnx --configuration Release
+
+      - name: Publish (jeden .exe, bez nutnosti instalovat .NET)
+        run: >
+          dotnet publish src/Listecky.App/Listecky.App.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=none
+          -p:Version=${{ steps.version.outputs.value }}
+          --output publish
+
+      - name: Zabalit
+        shell: pwsh
+        run: Compress-Archive -Path publish/* -DestinationPath "Listecky-${{ steps.version.outputs.value }}-win-x64.zip"
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: Listecky-*.zip
+          generate_release_notes: true
