@@ -1,0 +1,105 @@
+<Window x:Class="Listecky.NoteWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lísteček"
+        Icon="/Assets/Listecky.ico"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        MinWidth="220"
+        MinHeight="170"
+        UseLayoutRounding="True">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0"
+                      ResizeBorderThickness="6"
+                      GlassFrameThickness="0"
+                      CornerRadius="0"
+                      UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="36" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Hlavička: tahem se okno přesouvá -->
+        <Border x:Name="Header" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+            <DockPanel Margin="4,0" LastChildFill="False">
+                <DockPanel.Resources>
+                    <Style TargetType="Button" BasedOn="{StaticResource NoteIconButton}" />
+                </DockPanel.Resources>
+
+                <Button DockPanel.Dock="Left" Content="&#xE710;" ToolTip="Nový lísteček (Ctrl+N)" Click="New_Click" />
+                <Button DockPanel.Dock="Right" Content="&#xE8BB;" FontSize="10" ToolTip="Zavřít (Ctrl+W)" Click="Close_Click" />
+                <Button x:Name="MenuButton" DockPanel.Dock="Right" Content="&#xE712;" ToolTip="Barva a další volby" Click="Menu_Click" />
+                <Button x:Name="PinButton" DockPanel.Dock="Right" Content="&#xE718;" ToolTip="Připnout navrch" Click="Pin_Click" />
+            </DockPanel>
+        </Border>
+
+        <RichTextBox x:Name="Editor"
+                     Grid.Row="1"
+                     Style="{StaticResource NoteEditor}"
+                     TextChanged="Editor_TextChanged">
+            <RichTextBox.Resources>
+                <Style TargetType="Paragraph">
+                    <Setter Property="Margin" Value="0,0,0,4" />
+                </Style>
+                <Style TargetType="List">
+                    <Setter Property="Margin" Value="0,0,0,4" />
+                    <Setter Property="Padding" Value="22,0,0,0" />
+                </Style>
+            </RichTextBox.Resources>
+        </RichTextBox>
+
+        <!-- Formátování – viditelné, jen když je lísteček aktivní -->
+        <Border x:Name="Toolbar" Grid.Row="2" Padding="8,2,8,6" Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel.Resources>
+                    <Style TargetType="Button" BasedOn="{StaticResource NoteTextButton}" />
+                </StackPanel.Resources>
+
+                <Button Command="EditingCommands.ToggleBold" CommandTarget="{Binding ElementName=Editor}" ToolTip="Tučně (Ctrl+B)">
+                    <TextBlock Text="B" FontWeight="Bold" />
+                </Button>
+                <Button Command="EditingCommands.ToggleItalic" CommandTarget="{Binding ElementName=Editor}" ToolTip="Kurzíva (Ctrl+I)">
+                    <TextBlock Text="I" FontStyle="Italic" FontFamily="Georgia" />
+                </Button>
+                <Button Command="EditingCommands.ToggleUnderline" CommandTarget="{Binding ElementName=Editor}" ToolTip="Podtržení (Ctrl+U)">
+                    <TextBlock Text="U" TextDecorations="Underline" />
+                </Button>
+                <Button Click="Strikethrough_Click" ToolTip="Přeškrtnutí (Ctrl+T)">
+                    <TextBlock Text="S" TextDecorations="Strikethrough" />
+                </Button>
+                <Button Command="EditingCommands.ToggleBullets" CommandTarget="{Binding ElementName=Editor}" ToolTip="Odrážky (Ctrl+Shift+L)"
+                        Content="&#xE8FD;" FontFamily="{StaticResource IconFont}" FontSize="13" />
+            </StackPanel>
+        </Border>
+
+        <!-- Menu: barvy, přehled, smazání -->
+        <Border x:Name="MenuPanel"
+                Grid.Row="1"
+                Grid.RowSpan="2"
+                VerticalAlignment="Top"
+                Padding="10,8,10,10"
+                Visibility="Collapsed">
+            <StackPanel>
+                <UniformGrid x:Name="Swatches" Columns="7" HorizontalAlignment="Center" />
+                <Rectangle Height="1" Margin="0,10,0,6" Fill="{StaticResource ActiveBrush}" />
+                <Button Style="{StaticResource NoteMenuButton}" Click="ShowAll_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE8FD;" FontFamily="{StaticResource IconFont}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <TextBlock Text="Všechny lístečky" />
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource NoteMenuButton}" Click="Delete_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE74D;" FontFamily="{StaticResource IconFont}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <TextBlock Text="Smazat lísteček (Ctrl+D)" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
