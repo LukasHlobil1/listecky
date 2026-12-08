@@ -8,6 +8,8 @@ public sealed class Note
     public const double DefaultWidth = 300;
     public const double DefaultHeight = 320;
     public const string EmptyTitle = "Prázdný lísteček";
+    public const double MinFontScale = 0.7;
+    public const double MaxFontScale = 2.0;
     private const int PreviewMaxLength = 140;
 
     public Guid Id { get; init; } = Guid.NewGuid();
@@ -31,11 +33,26 @@ public sealed class Note
     public double Width { get; set; } = DefaultWidth;
     public double Height { get; set; } = DefaultHeight;
 
+    /// <summary>Přiblížení písma (1 = výchozí velikost).</summary>
+    public double FontScale { get; set; } = 1.0;
+
+    /// <summary>Kdy byl lísteček přesunut do koše; <c>null</c> = není v koši.</summary>
+    public DateTimeOffset? DeletedAt { get; set; }
+
     public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.Now;
     public DateTimeOffset ModifiedAt { get; set; } = DateTimeOffset.Now;
 
     [JsonIgnore]
     public bool IsEmpty => string.IsNullOrWhiteSpace(PlainText);
+
+    [JsonIgnore]
+    public bool IsDeleted => DeletedAt is not null;
+
+    [JsonIgnore]
+    public int WordCount => TextStats.CountWords(PlainText);
+
+    [JsonIgnore]
+    public ChecklistProgress Checklist => ChecklistProgress.Of(PlainText);
 
     /// <summary>První neprázdný řádek textu.</summary>
     [JsonIgnore]
@@ -53,6 +70,10 @@ public sealed class Note
     }
 
     public void Touch(DateTimeOffset? now = null) => ModifiedAt = now ?? DateTimeOffset.Now;
+
+    /// <summary>Nastaví přiblížení písma v povoleném rozsahu.</summary>
+    public void SetFontScale(double scale) =>
+        FontScale = Math.Round(Math.Clamp(scale, MinFontScale, MaxFontScale), 2);
 
     private IEnumerable<string> Lines() =>
         PlainText.Split('\n')

@@ -2,6 +2,9 @@ using System.Globalization;
 
 namespace Listecky.Core;
 
+/// <summary>Co se má v přehledu zobrazit.</summary>
+public sealed record NoteQuery(string? Text = null, NoteColor? Color = null, bool InTrash = false);
+
 /// <summary>Hledání v lístečcích – nezáleží na velikosti písmen ani na diakritice.</summary>
 public static class NoteFilter
 {
@@ -22,7 +25,21 @@ public static class NoteFilter
             .All(term => Compare.IndexOf(note.PlainText, term, Options) >= 0);
     }
 
-    /// <summary>Vyfiltruje a seřadí lístečky od naposledy upravených.</summary>
-    public static IEnumerable<Note> Apply(IEnumerable<Note> notes, string? query) =>
-        notes.Where(n => Matches(n, query)).OrderByDescending(n => n.ModifiedAt);
+    /// <summary>
+    /// Vyfiltruje lístečky podle dotazu. Běžné lístečky řadí připnuté napřed a pak
+    /// od naposledy upravených, koš od naposledy smazaných.
+    /// </summary>
+    public static IEnumerable<Note> Apply(IEnumerable<Note> notes, NoteQuery query)
+    {
+        ArgumentNullException.ThrowIfNull(query);
+
+        var filtered = notes.Where(n =>
+            n.IsDeleted == query.InTrash
+            && (query.Color is null || n.Color == query.Color)
+            && Matches(n, query.Text));
+
+        return query.InTrash
+            ? filtered.OrderByDescending(n => n.DeletedAt)
+            : filtered.OrderByDescending(n => n.IsPinned).ThenByDescending(n => n.ModifiedAt);
+    }
 }

@@ -39,6 +39,8 @@ public sealed class NoteStoreTests : IDisposable
             Top = 80,
             Width = 350,
             Height = 400,
+            FontScale = 1.25,
+            DeletedAt = new DateTimeOffset(2026, 12, 7, 9, 0, 0, TimeSpan.FromHours(1)),
             ModifiedAt = new DateTimeOffset(2026, 12, 8, 10, 0, 0, TimeSpan.FromHours(1)),
         };
 
@@ -55,6 +57,8 @@ public sealed class NoteStoreTests : IDisposable
         Assert.Equal(80, loaded.Top);
         Assert.Equal(350, loaded.Width);
         Assert.Equal(400, loaded.Height);
+        Assert.Equal(1.25, loaded.FontScale);
+        Assert.Equal(original.DeletedAt, loaded.DeletedAt);
         Assert.Equal(original.CreatedAt, loaded.CreatedAt);
         Assert.Equal(original.ModifiedAt, loaded.ModifiedAt);
     }
@@ -103,6 +107,8 @@ public sealed class NoteStoreTests : IDisposable
         Assert.Equal(NoteColor.Yellow, note.Color);
         Assert.Equal(Note.DefaultWidth, note.Width);
         Assert.Null(note.Left);
+        Assert.Equal(1.0, note.FontScale);
+        Assert.False(note.IsDeleted);
         Assert.NotEqual(Guid.Empty, note.Id);
     }
 }
