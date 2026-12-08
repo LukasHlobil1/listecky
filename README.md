@@ -7,25 +7,45 @@ a využívá systémový Fluent vzhled, takže vypadá jako součást Windows a 
 
 ## Co umí
 
-- **Plovoucí lístečky.** Za hlavičku je přetáhneš kamkoli, okraj mění velikost a poloha se pamatuje.
-- **Formátování.** Tučně, kurzíva, podtržení, přeškrtnutí a odrážky.
-- **Sedm barev** včetně tmavé (menu `⋯` na lístečku).
-- **Připnutí** lístečku nad všechna ostatní okna.
-- **Přehled všech lístečků** s hledáním, kterému nevadí chybějící háčky a čárky (`zluta` najde `Žlutá`).
-- **Automatické ukládání.** Nic se neukládá ručně, a když Windows restartuješ, otevřené lístečky se vrátí.
-- **Jedna instance.** Když aplikaci spustíš znovu, jen otevře přehled.
+**Lístečky**
+- Plovoucí okna, která se přesouvají tahem za horní okraj. Velikost i poloha se pamatují.
+- Čistý vzhled: ovládání se ukáže až při najetí myší. Lístečky mají barevný přechod, přeložený roh a plynulé animace.
+- Sedm barev včetně tmavé a připnutí nad ostatní okna.
+- Formátování: tučně, kurzíva, podtržení, přeškrtnutí, **zvýrazňovač** a odrážky.
+- **Zaškrtávací seznamy:** ☐ úkol se kliknutím odškrtne ☑ a v patičce je vidět průběh.
+- Zoom písma pro každý lísteček zvlášť a počet slov.
+- Vkládaný text se vloží bez cizího formátování.
+
+**Přehled**
+- Mřížka karet s náhledem, ukazatelem průběhu úkolů a značkou lístečků otevřených na ploše.
+- Pozdrav podle denní doby a statistiky (počet lístečků, připnuté, nedokončené úkoly).
+- Hledání, kterému nevadí chybějící diakritika (`zluta` najde `Žlutá`), a filtr podle barev.
+- **Koš:** smazané lístečky jde obnovit, po 30 dnech zmizí samy.
+
+**Systém**
+- Ikona v oznamovací oblasti s menu. Aplikace běží dál i po zavření oken.
+- Globální zkratky, které fungují odkudkoli: `Ctrl+Alt+N` založí nový lísteček, `Ctrl+Alt+L` otevře přehled.
+- Volitelné spouštění s Windows.
+- Uspořádání otevřených lístečků do mřížky a skrytí nebo zobrazení všech najednou.
+- Automatické ukládání. Po restartu se otevřené lístečky vrátí.
 
 ### Klávesové zkratky
 
 | Zkratka | Akce |
 |---|---|
+| `Ctrl+Alt+N` | Nový lísteček (odkudkoli) |
+| `Ctrl+Alt+L` | Přehled lístečků (odkudkoli) |
 | `Ctrl+N` | Nový lísteček |
 | `Ctrl+W` | Zavřít lísteček |
-| `Ctrl+D` | Smazat lísteček |
+| `Ctrl+D` | Přesunout do koše |
 | `Ctrl+B` / `Ctrl+I` / `Ctrl+U` | Tučně / kurzíva / podtržení |
 | `Ctrl+T` | Přeškrtnutí |
+| `Ctrl+H` | Zvýraznit |
+| `Ctrl+L` | Zaškrtávací seznam |
 | `Ctrl+Shift+L` | Odrážky |
+| `Ctrl+kolečko`, `Ctrl+plus/minus`, `Ctrl+0` | Zoom písma |
 | `Ctrl+F` | Hledat (v přehledu) |
+| `Delete` | Do koše / smazat natrvalo (v přehledu) |
 
 ## Instalace
 
@@ -45,8 +65,8 @@ dotnet run --project src/Listecky.App          # spuštění
 ### Struktura
 
 ```
-src/Listecky.Core     model, ukládání (JSON), hledání, formátování času (bez závislosti na UI, testovatelné)
-src/Listecky.App      WPF aplikace: okna lístečků, přehled, správa oken
+src/Listecky.Core     model, ukládání (JSON), hledání, koš, úkoly, čeština (bez závislosti na UI, testovatelné)
+src/Listecky.App      WPF aplikace: okna lístečků, přehled, oznamovací oblast, globální zkratky
 tests/                xUnit testy jádra
 ```
 
