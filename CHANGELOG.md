@@ -11,7 +11,7 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), ve
 - **Zvýrazňovač** (`Ctrl+H`) a **zoom písma** (`Ctrl+kolečko`, `Ctrl+plus/minus`, `Ctrl+0`).
 - **Koš:** smazané lístečky jdou do koše, odkud je jde obnovit; po 30 dnech zmizí natrvalo.
 - **Ikona v oznamovací oblasti** s menu. Aplikace běží dál i po zavření všech oken.
-- **Globální zkratky:** `Ctrl+Alt+N` nový lísteček, `Ctrl+Alt+L` přehled – fungují odkudkoli.
+- **Globální zkratky:** `Win+Alt+N` nový lísteček, `Win+Alt+L` přehled – fungují odkudkoli.
 - **Spouštění s Windows** (přepínač v menu, bez práv správce).
 - **Uspořádat** otevřené lístečky do mřížky a **skrýt/zobrazit** je všechny najednou.
 - Počet slov a průběh úkolů v patičce lístečku.

@@ -11,6 +11,7 @@ internal static partial class NativeMethods
     public const int WmHotkey = 0x0312;
     public const uint ModAlt = 0x0001;
     public const uint ModControl = 0x0002;
+    public const uint ModWin = 0x0008;
     public const uint ModNoRepeat = 0x4000;
 
     private const int DwmwaWindowCornerPreference = 33;
