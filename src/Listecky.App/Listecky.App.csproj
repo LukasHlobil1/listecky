@@ -4,6 +4,8 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net11.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <!-- Jen kvůli ikoně v oznamovací oblasti (NotifyIcon); UI je čistě WPF. -->
+    <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>Listecky</AssemblyName>
     <RootNamespace>Listecky</RootNamespace>
     <ApplicationIcon>Assets\Listecky.ico</ApplicationIcon>
@@ -12,6 +14,12 @@
     <!-- WPF0001: Fluent ThemeMode je ve WPF označený jako experimentální API. -->
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WinForms a WPF mají stejně pojmenované typy (Application, Button, MessageBox…). -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
 
   <ItemGroup>
     <Resource Include="Assets\Listecky.ico" />
