@@ -4,81 +4,165 @@
         xmlns:local="clr-namespace:Listecky"
         Title="Lístečky"
         Icon="/Assets/Listecky.ico"
-        Width="400"
-        Height="600"
-        MinWidth="320"
-        MinHeight="360"
+        Width="860"
+        Height="660"
+        MinWidth="480"
+        MinHeight="440"
         WindowStartupLocation="CenterScreen"
         UseLayoutRounding="True">
 
-    <Grid Margin="20,16,20,16">
+    <Grid x:Name="Root">
+        <Grid.RenderTransform>
+            <TranslateTransform x:Name="RootShift" />
+        </Grid.RenderTransform>
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Nadpis + nový lísteček -->
-        <DockPanel>
-            <Button DockPanel.Dock="Right" Padding="14,6" Click="New_Click" ToolTip="Nový lísteček (Ctrl+N)">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="&#xE710;" FontFamily="{StaticResource IconFont}" VerticalAlignment="Center" Margin="0,0,8,0" />
-                    <TextBlock Text="Nový" />
-                </StackPanel>
-            </Button>
-            <TextBlock Text="Lístečky" FontSize="28" FontWeight="SemiBold" VerticalAlignment="Center" />
-        </DockPanel>
+        <!-- ═══ Záhlaví ═══ -->
+        <Grid Margin="32,24,32,0">
+            <StackPanel>
+                <TextBlock x:Name="Greeting" FontSize="13" Opacity="0.6" />
+                <TextBlock Text="Lístečky" FontSize="34" FontWeight="Bold" Margin="0,0,0,2" />
+                <TextBlock x:Name="Stats" FontSize="13" Opacity="0.6" />
+            </StackPanel>
 
-        <!-- Hledání -->
-        <Grid Grid.Row="1" Margin="0,16,0,12">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button x:Name="HideButton" Width="38" Height="34" Margin="0,0,6,0" Click="Hide_Click"
+                        FontFamily="{StaticResource IconFont}" Content="&#xED1A;" ToolTip="Skrýt všechny lístečky" />
+                <Button Width="38" Height="34" Margin="0,0,6,0" Click="Arrange_Click"
+                        FontFamily="{StaticResource IconFont}" Content="&#xE8A9;" ToolTip="Uspořádat otevřené lístečky" />
+                <Button x:Name="MoreButton" Width="38" Height="34" Margin="0,0,10,0" Click="More_Click"
+                        FontFamily="{StaticResource IconFont}" Content="&#xE712;" ToolTip="Další volby">
+                    <Button.ContextMenu>
+                        <ContextMenu x:Name="MoreMenu">
+                            <MenuItem x:Name="AutostartItem" Header="Spouštět s Windows" IsCheckable="True" Click="Autostart_Click" />
+                            <MenuItem Header="Otevřít složku s daty" Click="OpenDataFolder_Click" />
+                            <Separator />
+                            <MenuItem Header="Ukončit Lístečky" Click="Exit_Click" />
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+                <Button Height="34" Padding="16,0" Click="New_Click" ToolTip="Nový lísteček (Ctrl+N, odkudkoli Ctrl+Alt+N)"
+                        Style="{DynamicResource AccentButtonStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE710;" FontFamily="{StaticResource IconFont}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <TextBlock Text="Nový lísteček" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- ═══ Hledání ═══ -->
+        <Grid Grid.Row="1" Margin="32,20,32,0" MaxWidth="1200">
             <TextBox x:Name="SearchBox"
-                     Padding="34,7,8,7"
+                     Height="38"
+                     Padding="38,0,10,0"
                      VerticalContentAlignment="Center"
+                     FontSize="14"
                      TextChanged="SearchBox_TextChanged" />
             <TextBlock Text="&#xE721;"
                        FontFamily="{StaticResource IconFont}"
-                       Margin="12,0,0,0"
-                       VerticalAlignment="Center"
-                       Opacity="0.6"
-                       IsHitTestVisible="False" />
-            <TextBlock x:Name="SearchPlaceholder"
-                       Text="Hledat v lístečcích (Ctrl+F)"
-                       Margin="36,0,0,0"
+                       Margin="14,0,0,0"
                        VerticalAlignment="Center"
                        Opacity="0.55"
                        IsHitTestVisible="False" />
+            <TextBlock x:Name="SearchPlaceholder"
+                       Text="Hledat v lístečcích…   Ctrl+F"
+                       Margin="40,0,0,0"
+                       FontSize="14"
+                       VerticalAlignment="Center"
+                       Opacity="0.5"
+                       IsHitTestVisible="False" />
         </Grid>
 
-        <!-- Seznam lístečků -->
+        <!-- ═══ Filtry ═══ -->
+        <DockPanel Grid.Row="2" Margin="32,14,32,6" LastChildFill="False">
+            <StackPanel x:Name="Filters" Orientation="Horizontal" DockPanel.Dock="Left" />
+            <Button x:Name="EmptyTrashButton"
+                    DockPanel.Dock="Right"
+                    Padding="12,4"
+                    Visibility="Collapsed"
+                    Click="EmptyTrash_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE74D;" FontFamily="{StaticResource IconFont}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock Text="Vysypat koš" />
+                </StackPanel>
+            </Button>
+        </DockPanel>
+
+        <!-- ═══ Karty ═══ -->
         <ListBox x:Name="NotesList"
-                 Grid.Row="2"
+                 Grid.Row="3"
+                 Margin="24,8,16,0"
+                 Padding="0,8,0,24"
                  Background="Transparent"
                  BorderThickness="0"
-                 Padding="0"
+                 SelectionMode="Single"
                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 ScrollViewer.CanContentScroll="False"
                  MouseDoubleClick="NotesList_MouseDoubleClick"
                  KeyDown="NotesList_KeyDown">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+
             <ListBox.ItemContainerStyle>
                 <Style TargetType="ListBoxItem">
-                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                     <Setter Property="FocusVisualStyle" Value="{x:Null}" />
                     <Setter Property="Template">
                         <Setter.Value>
                             <ControlTemplate TargetType="ListBoxItem">
-                                <Border x:Name="Bd"
-                                        Margin="0,0,0,8"
-                                        Padding="2"
-                                        CornerRadius="10"
-                                        BorderThickness="2"
-                                        BorderBrush="Transparent">
-                                    <ContentPresenter />
+                                <Border x:Name="Bd" Margin="8" Background="Transparent">
+                                    <Border.RenderTransform>
+                                        <TranslateTransform />
+                                    </Border.RenderTransform>
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="18" ShadowDepth="3" Direction="270" Opacity="0.10" Color="Black" />
+                                    </Border.Effect>
+                                    <Grid>
+                                        <ContentPresenter />
+                                        <Border x:Name="Ring"
+                                                CornerRadius="12"
+                                                BorderThickness="2"
+                                                BorderBrush="Transparent"
+                                                IsHitTestVisible="False" />
+                                    </Grid>
                                 </Border>
                                 <ControlTemplate.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource HoverBrush}" />
+                                        <Trigger.EnterActions>
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetName="Bd"
+                                                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                                     To="-5" Duration="0:0:0.2" EasingFunction="{StaticResource EaseOut}" />
+                                                    <DoubleAnimation Storyboard.TargetName="Bd"
+                                                                     Storyboard.TargetProperty="(UIElement.Effect).(DropShadowEffect.Opacity)"
+                                                                     To="0.26" Duration="0:0:0.2" />
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </Trigger.EnterActions>
+                                        <Trigger.ExitActions>
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetName="Bd"
+                                                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                                     To="0" Duration="0:0:0.25" EasingFunction="{StaticResource EaseOut}" />
+                                                    <DoubleAnimation Storyboard.TargetName="Bd"
+                                                                     Storyboard.TargetProperty="(UIElement.Effect).(DropShadowEffect.Opacity)"
+                                                                     To="0.10" Duration="0:0:0.25" />
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </Trigger.ExitActions>
                                     </Trigger>
                                     <Trigger Property="IsSelected" Value="True">
-                                        <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                                        <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
                                     </Trigger>
                                 </ControlTemplate.Triggers>
                             </ControlTemplate>
@@ -89,48 +173,120 @@
 
             <ListBox.ItemTemplate>
                 <DataTemplate DataType="{x:Type local:NoteCard}">
-                    <Border CornerRadius="8"
+                    <Border Width="236"
+                            Height="184"
+                            CornerRadius="12"
                             Background="{Binding Background}"
                             TextElement.Foreground="{Binding Foreground}">
                         <Border.ContextMenu>
                             <ContextMenu>
-                                <MenuItem Header="Otevřít" Click="OpenMenu_Click" />
-                                <MenuItem Header="Smazat" Click="DeleteMenu_Click" />
+                                <MenuItem Header="Otevřít" Click="OpenMenu_Click"
+                                          Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}" />
+                                <MenuItem Header="{Binding PinMenuText}" Click="PinMenu_Click"
+                                          Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}" />
+                                <MenuItem Header="Přesunout do koše" Click="TrashMenu_Click"
+                                          Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}" />
+                                <MenuItem Header="Obnovit" Click="RestoreMenu_Click"
+                                          Visibility="{Binding IsTrashed, Converter={StaticResource BoolToVis}}" />
+                                <MenuItem Header="Smazat natrvalo" Click="DeleteForeverMenu_Click"
+                                          Visibility="{Binding IsTrashed, Converter={StaticResource BoolToVis}}" />
                             </ContextMenu>
                         </Border.ContextMenu>
+
                         <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="5" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <Border Background="{Binding Accent}" CornerRadius="8,0,0,8" />
-                            <StackPanel Grid.Column="1" Margin="12,10,12,12">
+                            <!-- barevný proužek -->
+                            <Border Height="5" VerticalAlignment="Top" CornerRadius="12,12,0,0" Background="{Binding Accent}" />
+
+                            <Grid Margin="16,16,16,12">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
                                 <DockPanel>
-                                    <TextBlock DockPanel.Dock="Right" Text="{Binding When}" FontSize="12" Opacity="0.65" Margin="8,1,0,0" />
-                                    <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock DockPanel.Dock="Right"
+                                               Text="&#xE718;"
+                                               FontFamily="{StaticResource IconFont}"
+                                               FontSize="12"
+                                               Margin="8,3,0,0"
+                                               Opacity="0.7"
+                                               Visibility="{Binding IsPinned, Converter={StaticResource BoolToVis}}" />
+                                    <TextBlock Text="{Binding Title}"
+                                               FontSize="15"
+                                               FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis" />
                                 </DockPanel>
-                                <TextBlock Text="{Binding Preview}"
-                                           Margin="0,4,0,0"
-                                           MaxHeight="40"
-                                           Opacity="0.8"
+
+                                <TextBlock Grid.Row="1"
+                                           Text="{Binding Preview}"
+                                           Margin="0,6,0,0"
+                                           FontSize="13"
+                                           LineHeight="19"
+                                           Opacity="0.78"
                                            TextWrapping="Wrap"
                                            TextTrimming="CharacterEllipsis" />
-                            </StackPanel>
+
+                                <!-- průběh úkolů -->
+                                <Grid Grid.Row="2"
+                                      Margin="0,8,0,0"
+                                      Visibility="{Binding HasProgress, Converter={StaticResource BoolToVis}}">
+                                    <Border Height="4" CornerRadius="2" Background="{StaticResource ActiveBrush}" />
+                                    <Border Height="4" CornerRadius="2" HorizontalAlignment="Left" Background="{Binding Accent}">
+                                        <Border.Width>
+                                            <Binding Path="ProgressWidth" />
+                                        </Border.Width>
+                                    </Border>
+                                </Grid>
+
+                                <DockPanel Grid.Row="3" Margin="0,8,0,0">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Progress}"
+                                                   FontSize="12"
+                                                   Opacity="0.65"
+                                                   Margin="0,0,8,0"
+                                                   Visibility="{Binding HasProgress, Converter={StaticResource BoolToVis}}" />
+                                        <Ellipse Width="7"
+                                                 Height="7"
+                                                 VerticalAlignment="Center"
+                                                 Fill="{Binding Accent}"
+                                                 ToolTip="Otevřený na ploše"
+                                                 Visibility="{Binding IsOpen, Converter={StaticResource BoolToVis}}" />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding When}" FontSize="12" Opacity="0.6" />
+                                </DockPanel>
+                            </Grid>
                         </Grid>
                     </Border>
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
 
-        <!-- Prázdný stav -->
+        <!-- ═══ Prázdný stav ═══ -->
         <StackPanel x:Name="EmptyState"
-                    Grid.Row="2"
+                    Grid.Row="3"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
+                    Margin="0,0,0,40"
                     Visibility="Collapsed"
                     IsHitTestVisible="False">
-            <TextBlock Text="&#xE70B;" FontFamily="{StaticResource IconFont}" FontSize="44" Opacity="0.35" HorizontalAlignment="Center" />
-            <TextBlock x:Name="EmptyText" Margin="0,12,0,0" Opacity="0.7" TextAlignment="Center" TextWrapping="Wrap" />
+            <TextBlock x:Name="EmptyIcon"
+                       Text="&#xE70B;"
+                       FontFamily="{StaticResource IconFont}"
+                       FontSize="52"
+                       Opacity="0.3"
+                       HorizontalAlignment="Center" />
+            <TextBlock x:Name="EmptyTitle"
+                       Margin="0,16,0,4"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       TextAlignment="Center" />
+            <TextBlock x:Name="EmptyText"
+                       Opacity="0.65"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       MaxWidth="320" />
         </StackPanel>
     </Grid>
 </Window>
