@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 
 namespace Listecky.Core;
 
@@ -8,9 +9,6 @@ public sealed record NoteQuery(string? Text = null, NoteColor? Color = null, boo
 /// <summary>Hledání v lístečcích – nezáleží na velikosti písmen ani na diakritice.</summary>
 public static class NoteFilter
 {
-    private static readonly CompareInfo Compare = CultureInfo.GetCultureInfo("cs-CZ").CompareInfo;
-    private const CompareOptions Options = CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace;
-
     public static bool Matches(Note note, string? query)
     {
         ArgumentNullException.ThrowIfNull(note);
@@ -20,9 +18,30 @@ public static class NoteFilter
             return true;
         }
 
+        var text = Fold(note.PlainText);
         return query
             .Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-            .All(term => Compare.IndexOf(note.PlainText, term, Options) >= 0);
+            .All(term => text.Contains(Fold(term), StringComparison.Ordinal));
+    }
+
+    /// <summary>
+    /// Odstraní diakritiku a převede na malá písmena („Žluté“ → „zlute“).
+    /// Porovnání přes CompareOptions.IgnoreNonSpace nestačí: v české kolaci jsou
+    /// č, ř, š, ž samostatná písmena, takže by „zlute“ nenašlo „Žluté“.
+    /// </summary>
+    internal static string Fold(string text)
+    {
+        var decomposed = text.Normalize(NormalizationForm.FormD);
+        var builder = new StringBuilder(decomposed.Length);
+        foreach (var ch in decomposed)
+        {
+            if (CharUnicodeInfo.GetUnicodeCategory(ch) != UnicodeCategory.NonSpacingMark)
+            {
+                builder.Append(char.ToLowerInvariant(ch));
+            }
+        }
+
+        return builder.ToString().Normalize(NormalizationForm.FormC);
     }
 
     /// <summary>

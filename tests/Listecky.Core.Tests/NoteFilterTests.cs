@@ -18,6 +18,8 @@ public sealed class NoteFilterTests
     [InlineData("NAKUP")]
     [InlineData("zlute")]
     [InlineData("mleko papriky")]
+    [InlineData("ŽLUTÉ")]
+    [InlineData("zlUTE")]
     public void Matches_ignoring_case_and_diacritics(string query) =>
         Assert.True(NoteFilter.Matches(Shopping, query));
 
