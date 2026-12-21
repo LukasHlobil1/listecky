@@ -11,8 +11,10 @@
     <ApplicationIcon>Assets\Listecky.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <!-- WPF0001: Fluent ThemeMode je ve WPF označený jako experimentální API. -->
-    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <!-- WPF0001: Fluent ThemeMode je ve WPF označený jako experimentální API.
+         WFO0003: radí přesunout DPI z manifestu do WinForms API; aplikace je ale WPF
+         (WinForms jen kvůli ikoně v oznamovací oblasti) a WPF bere DPI z manifestu. -->
+    <NoWarn>$(NoWarn);WPF0001;WFO0003</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
